@@ -48,3 +48,16 @@ def rank_average_predictions(pred_dict: dict[str, pd.Series]) -> pd.Series:
         ranked.append(r.rename(name))
     combined = pd.concat(ranked, axis=1).mean(axis=1)
     return combined.rename("ensemble_rank_avg")
+
+
+def extract_feature_importance(model: Any, feature_cols: list[str]) -> pd.Series:
+    """Return normalized non-negative feature importance from linear or tree models."""
+    if hasattr(model, "feature_importances_"):
+        raw = np.asarray(model.feature_importances_, dtype=float)
+    elif hasattr(model, "coef_"):
+        raw = np.abs(np.asarray(model.coef_, dtype=float).ravel())
+    else:
+        return pd.Series(dtype=float)
+    total = float(raw.sum())
+    weights = raw / total if total > 0 else np.zeros_like(raw)
+    return pd.Series(weights, index=feature_cols, dtype=float)
