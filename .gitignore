@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Local market data caches and ad-hoc outputs
+data/
+*.csv
+*.parquet
+*.pkl
+*.joblib
+reports/metrics.json
+reports/*.png
