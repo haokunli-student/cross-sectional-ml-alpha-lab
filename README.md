@@ -1,7 +1,33 @@
-# Cross-Sectional ML Alpha Lab
+# Cross-Sectional ML Alpha Lab · 截面机器学习 Alpha 与换手成本审计实验室
 
 [![CI](https://github.com/haokunli-student/cross-sectional-ml-alpha-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/haokunli-student/cross-sectional-ml-alpha-lab/actions/workflows/ci.yml)
+[![Live Showcase](https://img.shields.io/badge/Live%20Demo-Quant%20Suite%20Showcase-0ea5e9.svg)](https://haokunli-student.github.io/quant-alpha-risk-suite/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+[中文导读](#中文导读) | [English](#english)
+
+> **[在线交互式双语演示（Live Showcase）→](https://haokunli-student.github.io/quant-alpha-risk-suite/)** · 本地可一行命令复现离线合成样本全流程（`python -m src.pipeline --synthetic`）或 2010–2026 真实公募 ETF 审计。
+
+<a id="中文导读"></a>
+
+## 🇨🇳 中文导读
+
+**Cross-Sectional ML Alpha Lab** 是一个严格防泄露、可复现的截面机器学习因子研究框架，在 16 只高流动性公募 ETF 上系统评测 **Purged & Embargoed 滚动前向验证（Walk-Forward CV）**、**Ridge / LightGBM / XGBoost / Rank Ensemble**、**多周期 IC 衰减**与**因果 EMA 信号平滑对换手成本的真实影响**：
+
+- **核心工程设计**：严格因果特征工程（无前向填充、动态横截面秩归一化）、带清洗期与隔离期的滚动切分（`min_train=104w`, `test=26w`, `purge=1w`, `embargo=1w`）、漂移校正换手率核算与 `0 / 5 / 10 / 20 bps` 分层交易成本压力测试。
+- **诚实的样本外结论（2010–2026，885 周）**：原始树模型毛 RankIC 略高于 Ridge（`+0.0472/+0.0483` vs. `+0.0359`），但在 `1,749%–2,265%` 年化换手率下，所有未平滑模型在 `10 bps` 成本后 Sharpe 均转负（`-0.17` 至 `-0.31`）。引入因果 `EMA-4` 平滑后，Ensemble 换手率直降 **48.9%**（`1,970.1% → 1,007.3%`），保持 `+0.0485` RankIC 并在 `10 bps` 下恢复正 Sharpe（`+0.05`）。
+- **一键离线演示**：
+  ```bash
+  pip install -r requirements.txt
+  python -m pytest -q                      # 运行反泄露与数学不变量测试
+  python -m src.pipeline --synthetic      # 离线合成数据一键端到端演示
+  ```
+
+---
+
+<a id="english"></a>
+
+## Overview
 
 A transparent, reproducible cross-sectional machine learning alpha research framework on liquid public ETFs, built with strict **Purged & Embargoed Walk-Forward CV**, **Ridge / LightGBM / XGBoost** benchmarking, **IC / RankIC horizon decay diagnostics**, **causal EMA signal smoothing**, and **turnover-aware transaction-cost auditing**.
 
